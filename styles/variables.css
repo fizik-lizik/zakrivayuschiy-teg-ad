@@ -1,1 +1,38 @@
-/* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+:root {
+  --font-main: Inter, Arial, sans-serif;
+  --font-accent: "Press Start 2P", monospace;
+  --font-weight-text: 400;
+  --font-weight-heading: 700;
+  --page-color: #1a1a1a;
+  --surface-color: #fff;
+  --accent-color: #ff4d6d;
+  --grid-color: #d3d3d3;
+  --gradient-color-start: #e7e7e7;
+  --gradient-color-end: #1a1a1a;
+  --contour-color: #1a1a1a;
+  --animation-fill-color: #ff4d6d;
+  --text-stroke-color: #fff;
+  --content-width: clamp(0px, calc(100% - 40px), 1040px);
+  --page-background:
+    repeating-linear-gradient(
+      90deg,
+      var(--grid-color) 0 2px,
+      transparent 2px 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--grid-color) 0 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      180deg,
+      var(--gradient-color-start) 0 0.01%,
+      var(--gradient-color-end) 100%
+    );
+}
+
+@media (width <= 375px) {
+  :root {
+    --content-width: calc(100% - 32px);
+  }
+}
