@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="floppy-disk" viewBox="0 0 40 40">
+    <path
+      d="M7 3h23l7 7v27H3V3h4Zm1 3v11h23V8l-2-2h-4v8H11V6H8Zm-2 14v14h28V20H6Zm8-14v5h8V6h-8Z"
+    />
+  </symbol>
+</svg>
