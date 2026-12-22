@@ -1,41 +1,34 @@
-/* этот скрипт использует такие имена классов:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-Если эти классы поменять в HTML, скрипт перестанет работать. Будьте аккуратны.
-*/
+const likeToggles = document.querySelectorAll(".like-toggle");
 
-const likeHeartArray = document.querySelectorAll('.like-icon');
-const likeButtonArray = document.querySelectorAll('.card__like-button');
-const iconButtonArray = document.querySelectorAll('.card__icon-button');
+likeToggles.forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const card = toggle.closest(".card");
+    const icon = card.querySelector(".like-icon");
+    const isLiked = !icon.classList.contains("is-liked");
 
-iconButtonArray.forEach((iconButton, index) => {
-  iconButton.onclick = () =>
-    toggleIsLiked(likeHeartArray[index], likeButtonArray[index]);
+    icon.classList.toggle("is-liked", isLiked);
+    card.querySelectorAll(".like-toggle").forEach((button) => {
+      button.setAttribute("aria-pressed", String(isLiked));
+    });
+    card.querySelectorAll("[data-like-label]").forEach((label) => {
+      label.textContent = isLiked ? "Unlike" : "Like";
+    });
+    card.querySelector(".heart-button").setAttribute(
+      "aria-label",
+      isLiked ? "Убрать отметку «Нравится»" : "Нравится",
+    );
+  });
 });
 
-likeButtonArray.forEach((button, index) => {
-  button.onclick = () => toggleIsLiked(likeHeartArray[index], button);
+const saveButton = document.querySelector("#save-memory");
+const memoryDialog = document.querySelector("#memory-dialog");
+
+saveButton.addEventListener("click", () => {
+  memoryDialog.showModal();
 });
 
-function toggleIsLiked(heart, button) {
-  heart.classList.toggle('is-liked');
-  setButtonText(heart, button);
-}
-
-function setButtonText(heart, button) {
-  if ([...heart.classList].includes('is-liked')) {
-    setTimeout(
-      () => (button.querySelector('.button__text').textContent = 'Unlike'),
-      500
-    );
-  } else {
-    setTimeout(
-      () => (button.querySelector('.button__text').textContent = 'Like'),
-      500
-    );
+memoryDialog.addEventListener("click", (event) => {
+  if (event.target === memoryDialog) {
+    memoryDialog.close();
   }
-}
+});
